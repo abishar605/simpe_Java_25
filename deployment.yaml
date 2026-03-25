@@ -14,7 +14,11 @@ spec:
     spec:
       containers:
       - name: java-app
-        image: AbishaR26/java-app:latest
+        image: abishar26/java-app:latest   # ✅ YOUR DockerHub image
+        imagePullPolicy: Always
+        ports:
+        - containerPort: 8080
+
 ---
 apiVersion: v1
 kind: Service
@@ -25,6 +29,7 @@ spec:
   selector:
     app: java-app
   ports:
-    - port: 80
+    - protocol: TCP
+      port: 80
       targetPort: 8080
-      nodePort: 30008
+      nodePort: 30008   # ✅ same as your output
